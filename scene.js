@@ -11,7 +11,6 @@ const Hero = (() => {
   const heroWord = $('.hero-title span:last-child');
   const steps = slabs.length;            // the last slab is the finished burger
   const clamp = value => Math.max(0, Math.min(1, value));
-  const ease = value => { const u = clamp(value); return u * u * (3 - 2 * u); };
 
   // top/size place a layer in the assembled burger, on a 600-unit square (see burger-build.js).
   // stop is the step that features it, dy its offset there, zoom its size there.
@@ -30,7 +29,7 @@ const Hero = (() => {
   });
 
   let unit = 1, height = 1, range = 1, narrow = false;
-  let intro = reduce.matches ? 1 : 0, introStart = 0;
+  let intro = 1, introStart = 0;   // the drop-in only plays after "new burger"
   let step = 0, frame = 0;
   let state = 'whole', player, eatFrame, giftTimer;
 
@@ -58,8 +57,8 @@ const Hero = (() => {
   function render() {
     const raw = reduce.matches ? 0 : clamp((scrollY - scene.offsetTop) / range) * steps;
     const from = Math.min(steps - 1, Math.floor(raw));
-    // Each step holds still at both ends so an ingredient has time to be read.
-    const part = ease((raw - from - .16) / .68);
+    // Movement follows the scroll one to one, with a very short rest on each ingredient.
+    const part = clamp((raw - from - .05) / .9);
     step = from + part;
 
     if (step > .03 && state !== 'whole') reset();
@@ -78,7 +77,7 @@ const Hero = (() => {
       layer.el.style.visibility = showLayers ? 'visible' : 'hidden';
       if (!showLayers) continue;
       // On the way back the layers land one after another, bottom bun first.
-      const local = from === steps - 1 ? ease(clamp((part - layer.order * .075) / .55)) : part;
+      const local = from === steps - 1 ? clamp((part - layer.order * .075) / .55) : part;
       const a = pose(layer, from), b = pose(layer, from + 1);
       const mix = (x, y) => x + (y - x) * local;
       const fall = 1 - clamp((intro * 1.9 - layer.order * .15));

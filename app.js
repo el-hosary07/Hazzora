@@ -309,7 +309,7 @@ function setLanguage() {
   const heroPrice = priceOf(makeChoice(menu[0]));
   select('#final-price').textContent = heroPrice === null ? t('priceOnRequest') : money(heroPrice);
   selectAll('[data-t="samplePrices"],[data-t="samplePrice"]').forEach(label => { label.hidden = !HazzoraConfig.pricesAreExamples; });
-  Motion.marquee(t('marquee'), './mascot.webp');
+  Motion.marquee(t('marquee'), 'assets/mascot.webp');
   Hero.sync();
   syncMascotSceneToggle();
   renderContactLinks();
@@ -428,7 +428,7 @@ function renderTray() {
   if (!bag.size) {
     const empty = node('div', 'empty-tray');
     const mascot = node('img');
-    mascot.src = './mascot.webp';
+    mascot.src = 'assets/mascot.webp';
     mascot.alt = '';
     const closeButton = node('button', 'button', t('browse'));
     closeButton.type = 'button';
@@ -877,6 +877,19 @@ select('#copy-order').addEventListener('click', async () => {
 });
 
 select('#hero-open').addEventListener('click', event => openBuild(menu[0], event.currentTarget));
+
+// On phones the header link goes straight to the menu instead of gliding through the whole opening scene.
+select('.main-nav a[href="#menu"]').addEventListener('click', event => {
+  if (!matchMedia('(max-width:760px)').matches || event.metaKey || event.ctrlKey) return;
+  event.preventDefault();
+  history.pushState(null, '', '#menu');
+  select('#menu').scrollIntoView({ behavior: 'instant' });
+});
+
+// The phone header hides the button of the current language, so keep focus on the one still showing.
+select('#locale').addEventListener('click', () => requestAnimationFrame(() => {
+  if (matchMedia('(max-width:760px)').matches) select('[data-language][aria-pressed=false]').focus({ preventScroll: true });
+}));
 
 reducedMotion.addEventListener('change', event => {
   if (event.matches && buildDialog.open && buildPlayer) {
