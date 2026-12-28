@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9003e">
+  <meta name="description" content="منيو حزورة للسماش برجر والفراخ والوجبات والفرايز والمشروبات. اختار الحجم والصوص وجهّز طلبك على واتساب.">
+  <title>حزورة | المنيو والطلب</title>
+  <meta property="og:title" content="حزورة | المنيو والطلب">
+  <meta property="og:description" content="سماش برجر وفراخ مقرمشة في عيش بريوش طري. جهّز طلبك على واتساب.">
+  <link rel="icon" href="assets/mascot.webp" type="image/webp">
+  <link rel="preload" href="assets/rakkas-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace('no-js','js')</script>
+  <script src="site-config.js" defer></script>
+  <script src="menu-catalog.js" defer></script>
+  <script src="burger-build.js" defer></script>
+  <script src="menu-motion.js" defer></script>
+  <script src="eat-scene.js" defer></script>
+  <script src="motion-loop.js" defer></script>
+  <script src="mascot-scene.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="gesture-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="gesture-turn" viewBox="0 0 34 24">
+      <path d="M2 5c5 0 6.5 9 15 11 4.5 1 9 .5 13.5-2M23 11l8.2 2.8-4.7 6"/>
+    </symbol>
+    <symbol id="gesture-up" viewBox="0 0 34 24">
+      <path d="M2 19c6 1 10 0 14.5-3.5 4-3.1 6-8.5 13-10.5M22 4l8.5.7-3.9 7.2"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#menu" data-t="skip">روح للمنيو</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="حزورة، أول الصفحة">
+      <span class="mascot-mark" aria-hidden="true"><img src="assets/mascot.webp" alt="" width="43" height="43"></span>
+      <img class="logo" src="assets/hazzora-ar.webp" alt="" width="440" height="243">
+    </a>
+    <nav class="main-nav" aria-label="روابط الصفحة">
+      <a href="#menu" data-t="navMenu">المنيو</a>
+      <a href="#how-to-order" data-t="orderingTitle">إزاي تطلب؟</a>
+      <a href="#visit" data-t="navVisit">كلّمنا</a>
+    </nav>
+    <div class="header-actions">
+      <div class="language-switch" id="locale" role="group" aria-label="اللغة">
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" data-language="ar" lang="ar" aria-label="العربية" aria-pressed="true">عربي</button>
+      </div>
+      <button class="button tray-toggle" type="button" id="tray-toggle" aria-haspopup="dialog">
+        <span data-t="tray">طلبي</span><span class="tray-count" id="tray-count">0</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="scene" id="scene" aria-labelledby="hero-title">
+      <div class="scene-view" id="scene-view">
+        <div class="slab slab-hero tone-red">
+          <h1 id="hero-title" class="display hero-title"><span data-t="heroFirst">سماش</span> <span data-t="heroSecond">على أصوله</span></h1>
+          <div class="hero-intro">
+            <p data-t="heroText">في حزورة بنقدّم سماش برجر وفراخ مقرمشة في عيش بريوش طري. اختار حجم الساندوتش والإضافات واطلب على واتساب.</p>
+            <a href="#menu" class="button hero-cta"><span data-t="browse">شوف المنيو</span><svg class="gesture-arrow" aria-hidden="true"><use href="#gesture-turn"/></svg></a>
+          </div>
+        </div>
+        <div class="slab tone-cheddar" data-slab><p class="slab-words display"><span data-t="slabBunA">بريوش</span><span data-t="slabBunB">طري</span></p></div>
+        <div class="slab tone-wine" data-slab><p class="slab-words display"><span data-t="slabCheddarA">شيدر</span><span data-t="slabCheddarB">سايح</span></p></div>
+        <div class="slab tone-red" data-slab><p class="slab-words display"><span data-t="slabBeefA">لحم</span><span data-t="slabBeefB">سماش</span></p></div>
+        <div class="slab tone-paper" data-slab><p class="slab-words display"><span data-t="slabLettuceA">خس</span><span data-t="slabLettuceB">مقرمش</span></p></div>
+        <div class="slab tone-wine" data-slab><p class="slab-words display"><span data-t="slabSauceA">مستردة</span><span data-t="slabSauceB">وكاتشب</span></p></div>
+        <div class="slab slab-final tone-cheddar" data-slab>
+          <p class="slab-words display"><span data-t="finalA">كلاسيك</span><span data-t="finalB">سماش</span></p>
+          <div class="final-buy"><bdi class="final-price" id="final-price"></bdi><button class="button" type="button" id="hero-open" aria-haspopup="dialog" data-t="chooseSize">اختار الحجم</button></div>
+        </div>
+        <div class="stage" id="hero-art" data-bite="whole">
+          <div class="stage-shadow" aria-hidden="true"></div>
+          <div class="layers" id="layers" aria-hidden="true"><img class="layer" data-layer="bottom" src="assets/layer-bottom.webp" alt="" width="697" height="215"><img class="layer" data-layer="mustard" src="assets/layer-mustard.webp" alt="" width="593" height="147"><img class="layer" data-layer="lettuce" src="assets/layer-lettuce.webp" alt="" width="772" height="136"><img class="layer" data-layer="beef" src="assets/layer-beef.webp" alt="" width="697" height="187"><img class="layer" data-layer="cheddar" src="assets/layer-cheddar.webp" alt="" width="715" height="196"><img class="layer" data-layer="ketchup" src="assets/layer-ketchup.webp" alt="" width="584" height="151"><img class="layer" data-layer="top" src="assets/layer-top.webp" alt="" width="654" height="279"></div>
+          <img class="hero-burger" src="assets/classic-burger.webp" alt="برجر كلاسيك بالشيدر والخس والمستردة والكاتشب" width="900" height="900" fetchpriority="high">
+          <canvas class="hero-eat" id="hero-eat" width="900" height="900" aria-hidden="true" hidden></canvas>
+          <div class="gift" id="gift" hidden>
+          <p class="display gift-text"><span data-t="giftFirst">مفاجأة</span><span data-t="giftSecond">الكولا</span></p>
+          <div class="gift-bottle" aria-hidden="true">
+            <svg viewBox="-20 0 260 650">
+              <defs>
+                <path id="cola-glass" d="M84 58V172C84 222 32 240 32 308V588Q32 622 66 622H154Q188 622 188 588V308C188 240 136 222 136 172V58Z"/>
+                <clipPath id="cola-clip"><use href="#cola-glass"/></clipPath>
+              </defs>
+              <g fill="none" stroke="#fff9f2" stroke-width="34" stroke-linejoin="round"><use href="#cola-glass"/><path d="M72 22H148V62H72Z"/></g>
+              <path d="M62 232 10 196 12 258ZM158 232 210 196 208 258Z" fill="none" stroke="#fff9f2" stroke-width="34" stroke-linejoin="round"/>
+              <use href="#cola-glass" fill="#f7dcc6"/>
+              <g clip-path="url(#cola-clip)">
+                <path d="M20 122Q66 106 110 120T200 118V640H20Z" fill="#2b0a08"/>
+                <path d="M150 300V620H188V300Z" fill="#470011" opacity=".75"/>
+                <path d="M20 346H200V512H20Z" fill="#fff9f2"/>
+                <path d="M20 346H200M20 512H200" stroke="#ffb71b" stroke-width="16"/>
+              </g>
+              <path d="M52 316V330M52 530V584M98 132V176" stroke="#fff9f2" stroke-width="10" stroke-linecap="round"/>
+              <g fill="#fff9f2" opacity=".85"><circle cx="120" cy="560" r="5"/><circle cx="98" cy="585" r="4"/><circle cx="132" cy="300" r="5"/><circle cx="112" cy="276" r="4"/></g>
+              <use href="#cola-glass" fill="none" stroke="#470011" stroke-width="9" stroke-linejoin="round"/>
+              <path d="M78 20H142L150 56 141 65 131 57 121 65 110 57 99 65 89 57 79 65 70 56Z" fill="#ffb71b" stroke="#470011" stroke-width="8" stroke-linejoin="round"/>
+              <g fill="#ffb71b" stroke="#470011" stroke-width="8" stroke-linejoin="round">
+                <path d="M76 204H144V228H76Z"/>
+                <path d="M102 216C70 178 24 170 10 186S14 250 28 256 76 246 102 216ZM118 216C150 178 196 170 210 186S206 250 192 256 144 246 118 216Z"/>
+                <circle cx="110" cy="216" r="18"/>
+              </g>
+            </svg>
+            <img src="assets/hazzora-ar.webp" alt="" width="440" height="243">
+          </div>
+        </div>
+          <svg class="bite-hand" viewBox="0 0 196 142" aria-hidden="true">
+            <path class="cuff" d="M10 46 34 40Q41 39 42 46L46 114Q46 121 39 121L14 122Q7 122 7 115L4 54Q4 48 10 46Z"/>
+            <path d="M42 54C60 50 68 42 79 27 88 15 104 22 101 37 100 45 96 50 92 54L174 52C195 52 195 81 174 81L124 82C141 83 140 102 124 102 137 104 135 121 119 120 129 123 126 137 111 137L74 135C60 133 55 122 45 114Z"/>
+            <path class="crease" d="M124 82H102M124 102H102M119 120H102"/>
+          </svg>
+          <button type="button" class="bite-badge" id="bite" aria-pressed="false">
+            <span class="mascot-mark" aria-hidden="true"><img src="assets/mascot.webp" alt="" width="66" height="66"></span><span data-t="bite">خد قضمة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="menu-section" id="menu" aria-labelledby="menu-title" tabindex="-1">
+      <div class="shell menu-heading">
+        <h2 id="menu-title" class="display" data-t="menuTitle">المنيو</h2>
+        <p class="sample-prices" data-t="samplePrices" hidden>أسعار تجريبية</p>
+      </div>
+      <nav class="menu-tabs" id="menu-tabs" aria-label="أقسام المنيو"></nav>
+      <div id="menu-grid"></div>
+      <noscript><p class="shell">فعّل JavaScript عشان تقدر تشوف المنيو وتجهّز طلبك.</p></noscript>
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+    <section class="mascot-block tone-cheddar" id="counter" aria-labelledby="mascot-scene-title">
+      <div class="shell mascot-scene">
+        <h2 class="display" id="mascot-scene-title"><span data-t="mascotTitleFirst">قضمة وتفهم</span> <span data-t="mascotTitleSecond">الحكاية</span></h2>
+        <div class="mascot-scene-art" id="mascot-scene-art" role="img" aria-label="ماسكوت حزورة بالكاب الأحمر بياخد قضمة من البرجر ويمضغ، وبعدها يغمز.">
+          <img class="mascot-scene-poster" src="assets/mascot-bite-poster.webp" alt="" width="400" height="514" loading="lazy">
+          <canvas id="mascot-scene-canvas" width="630" height="590" aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="mascot-scene-copy">
+          <p data-t="mascotText">عيش بريوش طري، أطراف مقرمشة وشيدر سايح. دي قضمة الكلاسيك سماش.</p>
+          <div class="mascot-scene-controls">
+            <button class="button" type="button" id="mascot-scene-replay" hidden><span data-t="mascotReplay">شوفها تاني</span></button>
+            <button class="button button--outline" type="button" id="mascot-scene-toggle" data-t="pause" hidden>وقّف</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="order-guide" id="how-to-order" aria-labelledby="ordering-title">
+      <div class="shell">
+        <h2 class="display" id="ordering-title" data-t="orderingTitle">إزاي تطلب؟</h2>
+        <ol class="order-steps">
+          <li class="tone-red">
+            <img src="assets/classic-burger.webp" alt="" width="900" height="900" loading="lazy">
+            <h3 class="display" data-t="orderingChoose">جهّز طلبك</h3>
+            <p data-t="orderingChooseText">اختار الأصناف وحجم الساندوتش أو صوص الوجبة، وحدّد الكميات اللي تناسبك.</p>
+          </li>
+          <li class="tone-wine">
+            <img src="assets/mascot-bite-poster.webp" alt="" width="400" height="514" loading="lazy">
+            <h3 class="display" data-t="orderingSend">راجع وابعت</h3>
+            <p data-t="orderingSendText">افتح «طلبي» وراجع اختياراتك. افتح مسودة الطلب على واتساب واضغط إرسال.</p>
+          </li>
+        </ol>
+        <div class="order-questions">
+          <h3 class="display" data-t="orderingQuestions">أسئلة عن الطلب</h3>
+          <div>
+            <details open><summary><span data-t="sizeQuestion">إيه الفرق بين السينجل والدابل؟</span></summary><p data-t="sizeAnswer">السينجل فيه قطعة واحدة من اللحم أو الفراخ حسب الساندوتش. الدابل فيه قطعتين.</p></details>
+            <details><summary><span data-t="sauceQuestion">أقدر أختار كام صوص؟</span></summary><p data-t="sauceAnswer">اختار صوص واحد للسولو ميل، أو صوصين للشير ميل. الكاتشب بييجي مع الوجبتين.</p></details>
+            <details><summary><span data-t="priceQuestion">إزاي أتأكد من الأسعار؟</span></summary><p data-t="priceAnswer">سعر الأصناف المكتوب عندها «السعر عند الطلب» بيتأكد على واتساب.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ending tone-red" id="visit" aria-labelledby="visit-title">
+      <div class="shell">
+        <h2 class="display" id="visit-title" data-t="visitTitle">جعان؟</h2>
+        <div class="ending-copy">
+          <p data-t="visitText">كلّم حزورة على واتساب لو عندك سؤال عن طلبك أو عن العنوان ومواعيد الشغل.</p>
+          <a class="button visit-contact" id="visit-contact" target="_blank" rel="noopener noreferrer" hidden><span data-t="contactWhatsApp">كلّمنا على واتساب</span><svg class="gesture-arrow" aria-hidden="true"><use href="#gesture-up"/></svg></a>
+        </div>
+        <img class="ending-burger" src="assets/smokey-boss.webp" alt="" width="900" height="900" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer tone-wine">
+    <div class="shell footer-inner">
+      <img class="footer-logo" src="assets/hazzora-ar.webp" alt="" width="440" height="243" loading="lazy">
+      <nav class="footer-links" id="footer-links" aria-label="التواصل والسوشيال ميديا" hidden></nav>
+      <a class="back-top" href="#top"><span data-t="backTop">أول الصفحة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+  <button class="order-bar" id="order-bar" type="button" aria-haspopup="dialog" hidden><span class="tray-count" id="bar-count">0</span><span data-t="tray">طلبي</span><bdi id="bar-total"></bdi></button>
+  <dialog class="tray" id="tray" aria-labelledby="tray-title">
+    <div class="tray-head">
+      <div><p data-t="preview">راجع طلبك قبل الإرسال</p><h2 class="display" id="tray-title" data-t="trayTitle">طلبك</h2></div>
+      <button type="button" class="icon-button tray-close" id="tray-close" aria-label="اقفل الطلب" autofocus>×</button>
+    </div>
+    <div id="tray-content" class="tray-content"></div>
+    <div class="tray-footer" id="tray-footer" hidden>
+      <div class="tray-total"><span data-t="total">عدد الأصناف</span><strong id="tray-total"></strong></div>
+      <div class="tray-total tray-subtotal"><span data-t="subtotal">الإجمالي</span><strong id="tray-subtotal"></strong></div>
+      <p class="tray-price-note" data-t="samplePrices" hidden>أسعار تجريبية</p>
+      <a class="button order-whatsapp" id="order-whatsapp" target="_blank" rel="noopener noreferrer"><span id="order-whatsapp-label">افتح الطلب على واتساب</span><svg class="gesture-arrow" aria-hidden="true"><use href="#gesture-up"/></svg></a>
+      <p class="order-hint" data-t="orderHint">واتساب هيفتح الطلب جاهز للمراجعة والإرسال.</p>
+      <button class="button button--outline order-copy" type="button" id="copy-order" data-t="copyOrder">انسخ ملخص الطلب</button>
+      <p class="copy-status" id="copy-status" role="status" hidden></p>
+      <textarea id="copy-fallback" aria-label="ملخص الطلب" readonly hidden></textarea>
+    </div>
+  </dialog>
+  <dialog class="build-dialog" id="build-dialog" aria-labelledby="build-title">
+    <div class="build-top">
+      <button class="dialog-order" id="dialog-order" type="button"><span data-t="tray">طلبي</span><span class="tray-count" id="dialog-count">0</span></button>
+      <button class="icon-button build-close" id="build-close" type="button" aria-label="اقفل التفاصيل" autofocus>×</button>
+    </div>
+    <div class="product-dialog-body">
+      <div class="product-dialog-content">
+        <div class="product-heading">
+          <h2 class="display" id="build-title"></h2>
+          <p id="product-description"></p>
+          <bdi class="product-price" id="product-price"></bdi>
+          <span class="sample-prices" id="product-preview-price" data-t="samplePrice" hidden>سعر تجريبي</span>
+        </div>
+        <div class="product-details">
+          <div id="product-options"></div>
+          <div id="product-recipe" hidden>
+            <h3 id="product-recipe-title">المكونات</h3>
+            <ul id="product-ingredients"></ul>
+          </div>
+        </div>
+        <div class="product-visual">
+          <div class="build-stage">
+            <canvas id="build-canvas" width="600" height="750" role="img"></canvas>
+            <p class="build-message" id="build-message" role="status" hidden></p>
+          </div>
+          <div class="build-controls">
+            <button class="button button--outline" id="build-replay" type="button" data-t="replay" disabled>شوفه تاني</button>
+            <button class="button button--outline" id="build-pause" type="button" data-t="pause" disabled>وقّف</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-actions">
+        <div class="product-buy">
+          <div class="quantities product-qty" role="group" aria-labelledby="qty-label">
+            <span class="sr-only" id="qty-label" data-t="qty">الكمية</span>
+            <button class="icon-button" id="qty-minus" type="button">−</button>
+            <output id="qty-value" aria-live="polite">1</output>
+            <button class="icon-button" id="qty-plus" type="button">+</button>
+          </div>
+          <button class="button" id="build-add" type="button">Add to order</button>
+        </div>
+        <p class="build-feedback" id="build-feedback" role="status" hidden></p>
+      </div>
+    </div>
+  </dialog>
+  <div class="order-toast" id="order-toast" aria-hidden="true" hidden>
+    <img src="assets/mascot.webp" alt="" width="34" height="34">
+    <span id="order-toast-message"></span>
+  </div>
+  <div class="sr-only" role="status" id="announcer"></div>
+</body>
+</html>
