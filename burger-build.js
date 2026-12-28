@@ -5,15 +5,15 @@ const BurgerBuild = (() => {
   const images = new Map();
 
   const atlases = {
-    classic: 'assets/classic-layers.webp',
-    toppings: 'assets/burger-toppings.webp',
-    bacon: 'assets/smoked-bacon.webp',
-    bbq: 'assets/bbq-sauce.webp',
+    classic: './classic-layers.webp',
+    toppings: './burger-toppings.webp',
+    bacon: './smoked-bacon.webp',
+    bbq: './bbq-sauce.webp',
   };
   const photos = {
-    classic: {url:'assets/classic-burger.webp', box:[30,110,842,723]},
-    mush: {url:'assets/mush-melt.webp', box:[9,8,881,886]},
-    smokey: {url:'assets/smokey-boss.webp', box:[6,52,890,806]},
+    classic: {url:'./classic-burger.webp', box:[30,110,842,723]},
+    mush: {url:'./mush-melt.webp', box:[9,8,881,886]},
+    smokey: {url:'./smokey-boss.webp', box:[6,52,890,806]},
   };
 
   const pieces = {

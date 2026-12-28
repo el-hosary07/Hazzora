@@ -1,10 +1,10 @@
-@font-face{font-family:Rakkas;src:url('assets/rakkas-arabic.woff2') format('woff2');font-display:swap;size-adjust:114%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Rakkas;src:url('assets/rakkas-latin.woff2') format('woff2');font-display:swap;size-adjust:114%;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:Rubik Mono One;src:url('assets/rubik-mono-one.woff2') format('woff2');font-display:swap}
-@font-face{font-family:Rubik;src:url('assets/rubik-arabic.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Rubik;src:url('assets/rubik-latin.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Changa;src:url('assets/changa-arabic.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Changa;src:url('assets/changa-latin.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Rakkas;src:url('./rakkas-arabic.woff2') format('woff2');font-display:swap;size-adjust:114%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Rakkas;src:url('./rakkas-latin.woff2') format('woff2');font-display:swap;size-adjust:114%;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Rubik Mono One;src:url('./rubik-mono-one.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Rubik;src:url('./rubik-arabic.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Rubik;src:url('./rubik-latin.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Changa;src:url('./changa-arabic.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Changa;src:url('./changa-latin.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
 
 /* ---------- Colours: change them here ---------- */
 :root{

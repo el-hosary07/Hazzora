@@ -128,8 +128,8 @@
   let assets;
   function loadScene() {
     assets ||= Promise.all([
-      getImage('assets/mascot-bite-main.webp'),
-      getImage('assets/mascot-bite-between.webp'),
+      getImage('./mascot-bite-main.webp'),
+      getImage('./mascot-bite-between.webp'),
     ]).then(images => {
       sheets = images;
       render(reducedMotion.matches ? duration : 0);

@@ -309,7 +309,7 @@ function setLanguage() {
   const heroPrice = priceOf(makeChoice(menu[0]));
   select('#final-price').textContent = heroPrice === null ? t('priceOnRequest') : money(heroPrice);
   selectAll('[data-t="samplePrices"],[data-t="samplePrice"]').forEach(label => { label.hidden = !HazzoraConfig.pricesAreExamples; });
-  Motion.marquee(t('marquee'), 'assets/mascot.webp');
+  Motion.marquee(t('marquee'), './mascot.webp');
   Hero.sync();
   syncMascotSceneToggle();
   renderContactLinks();
@@ -428,7 +428,7 @@ function renderTray() {
   if (!bag.size) {
     const empty = node('div', 'empty-tray');
     const mascot = node('img');
-    mascot.src = 'assets/mascot.webp';
+    mascot.src = './mascot.webp';
     mascot.alt = '';
     const closeButton = node('button', 'button', t('browse'));
     closeButton.type = 'button';

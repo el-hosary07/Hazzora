@@ -2,8 +2,8 @@ const MenuMotion = (() => {
   const paper = '#fff9f2';
   const wine = '#470011';
   const atlases = {
-    chicken:'assets/menu-chicken.webp',
-    sides:'assets/menu-sides.webp',
+    chicken:'./menu-chicken.webp',
+    sides:'./menu-sides.webp',
   };
   const chicken = {
     bunBase:[16,133,378,201], lettuce:[426,136,399,178], pickles:[855,173,383,117],
