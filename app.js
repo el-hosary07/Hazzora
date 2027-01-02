@@ -3,6 +3,9 @@ const translations = {
     slabBunA: 'SOFT', slabBunB: 'BRIOCHE', slabCheddarA: 'MELTED', slabCheddarB: 'CHEDDAR', slabBeefA: 'SMASHED', slabBeefB: 'BEEF', slabLettuceA: 'CRISP', slabLettuceB: 'LETTUCE', slabSauceA: 'MUSTARD', slabSauceB: 'KETCHUP', finalA: 'CLASSIC', finalB: 'SMASH',
     languageName: 'Language',
     skip: 'Skip to the menu', navMenu: 'Menu', navVisit: 'Contact', tray: 'My order',
+    riddleTitle: 'Guess what?', riddleAsk: 'Look at the shadow, read what’s inside, and name the sandwich.', riddlePhoto: 'The shadow of a mystery sandwich',
+    riddleRight: name => `That’s it. ${name}!`, riddleWrong: 'Not that one. Here’s another clue.', riddleNext: 'Another riddle',
+    suggestTitle: 'Complete your order', noteLabel: 'Order notes', notePlaceholder: 'For example: no onions',
     heroFirst: 'REAL', heroSecond: 'SMASH',
     heroText: 'At Hazzora, smash burgers and crispy chicken come on soft brioche. Pick your stack, add a side, and order on WhatsApp.', browse: 'Explore the menu',
     bite: 'Take a bite', eating: 'Nom nom', resetBite: 'New burger', eaten: 'You finished the burger and found the hidden cola.', giftFirst: 'COLA', giftSecond: 'FOUND',
@@ -58,6 +61,9 @@ const translations = {
     slabBunA: 'بريوش', slabBunB: 'طري', slabCheddarA: 'شيدر', slabCheddarB: 'سايح', slabBeefA: 'لحم', slabBeefB: 'سماش', slabLettuceA: 'خس', slabLettuceB: 'مقرمش', slabSauceA: 'مستردة', slabSauceB: 'وكاتشب', finalA: 'كلاسيك', finalB: 'سماش',
     languageName: 'اللغة',
     skip: 'روح للمنيو', navMenu: 'المنيو', navVisit: 'كلّمنا', tray: 'طلبي',
+    riddleTitle: 'حزّر فزّر', riddleAsk: 'شوف الضل واقرا المكونات، وقول أنا مين؟', riddlePhoto: 'ضل ساندوتش مجهول',
+    riddleRight: name => `برافو عليك، ${name}!`, riddleWrong: 'لأ مش ده. خد مكوّن كمان.', riddleNext: 'حزورة تانية',
+    suggestTitle: 'كمّل طلبك', noteLabel: 'ملاحظات على الطلب', notePlaceholder: 'مثلًا: من غير بصل',
     heroFirst: 'سماش', heroSecond: 'على أصوله',
     heroText: 'في حزورة بنقدّم سماش برجر وفراخ مقرمشة في عيش بريوش طري. اختار حجم الساندوتش والإضافات واطلب على واتساب.', browse: 'شوف المنيو',
     bite: 'خد قضمة', eating: 'هم هم هم', resetBite: 'رجّع البرجر', eaten: 'خلّصت البرجر ولقيت مفاجأة الكولا.', giftFirst: 'مفاجأة', giftSecond: 'الكولا',
@@ -134,6 +140,7 @@ let saved;
 try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage is optional. */ }
 let language = saved?.language === 'en' ? 'en' : 'ar';
 const bag = restoreOrder(saved);
+let orderNote = typeof saved?.note === 'string' ? saved.note.slice(0, 200) : '';
 let priorFocus;
 let buildFocus, buildItem, buildPlayer, buildFrame;
 let buildSize;
@@ -148,7 +155,7 @@ const buildLoop = createMotionLoop(buildCanvas, () => {
 
 function persist() {
   const lines = [...bag.values()].map(({item,size,sauces,quantity}) => ({id:item.id,size,sauces,quantity}));
-  try { localStorage.setItem(storageKey, JSON.stringify({language,lines})); } catch { /* The current session still works. */ }
+  try { localStorage.setItem(storageKey, JSON.stringify({language,lines,note:orderNote})); } catch { /* The current session still works. */ }
 }
 
 function t(key) { return translations[language][key]; }
@@ -244,6 +251,7 @@ function orderMessage(heading) {
   });
   const total = subtotal();
   const summary = [heading, '', ...lines, '', `${t('total')}: ${number(countItems())}`, `${t('subtotal')}: ${total === null ? t('confirmTotal') : money(total)}`];
+  if (orderNote.trim()) summary.push(`${t('noteLabel')}: ${orderNote.trim()}`);
   if (total === null) summary.push(t('pleaseConfirm'));
   if (hasPreviewPrices()) summary.push(t('samplePrices'));
   return summary.join('\n');
@@ -263,6 +271,13 @@ function updateWhatsAppLink() {
 }
 
 function renderContactLinks() {
+  const sections = select('#footer-sections');
+  sections.setAttribute('aria-label', select('#menu-title').textContent.trim());
+  sections.replaceChildren(...[...selectAll('.menu-tabs a'), select('a[href="#riddle"]')].filter(Boolean).map(tab => {
+    const link = node('a','',tab.textContent);
+    link.href = tab.getAttribute('href');
+    return link;
+  }));
   const footer = select('#footer-links');
   const contact = select('#visit-contact');
   const links = [];
@@ -312,8 +327,11 @@ function setLanguage() {
   Motion.marquee(t('marquee'), 'assets/mascot.webp');
   Hero.sync();
   syncMascotSceneToggle();
-  renderContactLinks();
+  Riddle.sync();
   renderMenu();
+  renderContactLinks();
+  document.documentElement.classList.remove('switching');
+  fitTitles();
   renderTray();
   syncQuantity();
   Motion.spy(tabs);
@@ -343,6 +361,63 @@ function detailsButton(item) {
   return button;
 }
 
+// The red English word is painted in when its title first comes into view.
+const titleWatch = 'IntersectionObserver' in window && !reducedMotion.matches ? new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) {
+    entry.target.classList.add('seen');
+    titleWatch.unobserve(entry.target);
+  }
+}, {rootMargin:'0px 0px -14% 0px'}) : null;
+function watchTitles() {
+  for (const title of selectAll('.duo>span[data-en]:not(.seen)')) titleWatch ? titleWatch.observe(title) : title.classList.add('seen');
+}
+
+// Keeps each Arabic title on one line and prints its English name behind it, a little narrower.
+const ruler = document.createElement('canvas').getContext('2d');
+function fitTitles() {
+  watchTitles();
+  if (language !== 'ar') return;
+  ruler.font = '100px Anton';
+  const titles = selectAll('.duo>span');
+  titles.forEach(title => title.style.setProperty('--fit', 1));
+  const sizes = titles.map(title => ({room: title.parentElement.clientWidth, wide: title.offsetWidth, em: parseFloat(getComputedStyle(title).fontSize)}));
+  titles.forEach((title, index) => {
+    const {room, wide, em} = sizes[index];
+    const fit = Math.min(1, room / wide);
+    title.style.setProperty('--fit', fit.toFixed(3));
+    if (!title.dataset.en) return;
+    const english = ruler.measureText(title.dataset.en.toUpperCase()).width / 100;
+    // Short words like "فراخ" get a readable English size that hangs past the end of the word.
+    const size = Math.max(Math.min(wide * fit * .8 / english, em * fit * 1.15), em * fit * .62);
+    title.classList.toggle('hang', size * english > wide * fit);
+    title.style.setProperty('--en', `${size.toFixed(1)}px`);
+  });
+}
+let fitWidth = 0;
+addEventListener('resize', () => { if (innerWidth !== fitWidth) { fitWidth = innerWidth; fitTitles(); } });
+Promise.all([document.fonts.load('100px Panorama', 'سماش'), document.fonts.load('100px Anton', 'SMASH')]).then(fitTitles, () => {});
+
+// Panorama Naskh has long endings for some letters: the last word of a title uses them.
+function stretch(name) {
+  const words = name.split(' ');
+  const last = node('span','swash',words.pop());
+  return [words.length ? `${words.join(' ')} ` : '', last];
+}
+
+// Arabic cards list what is inside, with the brand's four-point star between ingredients.
+function writeIngredients(copy, item) {
+  const names = item.ingredients.map(key => key === 'brioche' && item.bun || ingredientNames[key].ar);
+  copy.replaceChildren(...names.flatMap((name, index) => {
+    const part = node('span','',name);
+    part.style.whiteSpace = 'nowrap';
+    if (index === names.length - 1) return [part];
+    const star = node('span','star','✦');
+    star.setAttribute('aria-hidden','true');
+    part.append(' ', star);
+    return [part, ' '];
+  }));
+}
+
 function renderMenuCard(item) {
   const [name, description] = item[language];
   const card = node('article', `dish dish--${item.category} dish--${item.id} tone-${item.tone}`);
@@ -358,9 +433,15 @@ function renderMenuCard(item) {
   if (label) media.append(node('span','dish-label',label));
 
   const info = node('div','dish-info');
-  const heading = node('h4','display',name);
+  const heading = node('h4','display duo');
+  const title = node('span','');
+  title.append(...(language === 'ar' ? stretch(item.title || name) : [name]));
+  if (!/[a-z]/i.test(name)) title.dataset.en = item.en[0];
+  heading.append(title);
   heading.dataset.open = item.id;
-  info.append(heading,node('p','dish-copy',description));
+  const copy = node('p','dish-copy',description);
+  if (language === 'ar' && item.ingredients) writeIngredients(copy, item);
+  info.append(heading,copy);
   if (item.contents) {
     const list = node('ul','dish-contents');
     list.append(...item.contents[language].map(line => node('li','',line)));
@@ -392,7 +473,10 @@ function renderMenu() {
     const section = node('section',`band band--${category.id}`);
     section.id = category.id;
     const shell = node('div','shell');
-    const heading = node('h3','display band-title',t(category.label));
+    const heading = node('h3','display band-title duo','');
+    const title = node('span','',t(category.label));
+    title.dataset.en = translations.en[category.label];
+    heading.append(title);
     heading.id = `${category.id}-title`;
     section.setAttribute('aria-labelledby',heading.id);
     const list = node('div','dishes');
@@ -401,6 +485,43 @@ function renderMenu() {
     section.append(shell);
     return section;
   }));
+}
+
+// Kept outside the redraw so typing is never interrupted.
+const noteField = node('label','order-note');
+const noteLabel = node('span','');
+const noteInput = node('textarea','');
+noteInput.rows = 2;
+noteInput.maxLength = 200;
+noteInput.value = orderNote;
+noteField.append(noteLabel, noteInput);
+noteInput.addEventListener('input', () => {
+  orderNote = noteInput.value;
+  persist();
+  updateWhatsAppLink();
+});
+
+// Offers fries and a drink only while the order has none.
+function renderSuggestions() {
+  const has = category => [...bag.values()].some(line => line.item.category === category);
+  const ids = [!has('fries') && !has('meals') && 'og-fries', !has('drinks') && 'v-cola'].filter(Boolean);
+  if (!ids.length) return [];
+  const section = node('section','suggest');
+  const row = node('div','suggest-row');
+  row.append(...ids.map(id => {
+    const item = menuById.get(id);
+    const button = node('button','suggest-item');
+    button.type = 'button';
+    button.dataset.suggest = id;
+    button.setAttribute('aria-label', t('add')(nameOf(item)));
+    const photo = node('img','');
+    photo.src = item.photo;
+    photo.alt = '';
+    button.append(photo, node('span','',nameOf(item)), node('b','','+'));
+    return button;
+  }));
+  section.append(node('h3','',t('suggestTitle')), row);
+  return [section];
 }
 
 function renderTray() {
@@ -478,7 +599,9 @@ function renderTray() {
     remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     line.append(photo,info,linePrice,controls,remove);
     return line;
-  }));
+  }), ...renderSuggestions(), noteField);
+  noteLabel.textContent = t('noteLabel');
+  noteInput.placeholder = t('notePlaceholder');
   if (focused) {
     const nextId = bag.has(activeId) ? activeId : currentItems[Math.max(0,Math.min(activeLine,currentItems.length-1))][0];
     const controls = [...content.querySelectorAll('[data-step]')].filter(button => button.dataset.item === nextId);
@@ -708,6 +831,9 @@ function openBuild(item, trigger) {
   renderOptions(item);
   syncBuildDetails();
   buildDialog.dataset.tone = item.tone;
+  const stage = select('#build-stage');
+  stage.dataset.en = language === 'ar' ? item.en[0].split(' / ')[0] : '';
+  stage.style.setProperty('--n', stage.dataset.en.length || 1);
   buildDialog.showModal();
   buildDialog.scrollTop = 0;
   buildDialog.querySelector('.product-dialog-content').scrollTop = 0;
@@ -837,6 +963,12 @@ tray.addEventListener('click', event => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) tray.close();
 });
 select('#tray-content').addEventListener('click', event => {
+  const suggestion = event.target.closest('[data-suggest]');
+  if (suggestion) {
+    changeQuantity(makeChoice(menuById.get(suggestion.dataset.suggest)), 1);
+    (select('[data-suggest]') || whatsappLink).focus();
+    return;
+  }
   const button = event.target.closest('[data-step]');
   if (button) {
     const line = bag.get(button.dataset.item);
@@ -886,9 +1018,9 @@ select('.main-nav a[href="#menu"]').addEventListener('click', event => {
   select('#menu').scrollIntoView({ behavior: 'instant' });
 });
 
-// The phone header hides the button of the current language, so keep focus on the one still showing.
+// The header hides the button of the current language, so keep focus on the one still showing.
 select('#locale').addEventListener('click', () => requestAnimationFrame(() => {
-  if (matchMedia('(max-width:760px)').matches) select('[data-language][aria-pressed=false]').focus({ preventScroll: true });
+  select('[data-language][aria-pressed=false]').focus({ preventScroll: true });
 }));
 
 reducedMotion.addEventListener('change', event => {
@@ -901,3 +1033,12 @@ reducedMotion.addEventListener('change', event => {
   }
 });
 setLanguage();
+
+// The light behind a card follows the mouse.
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) menuGrid.addEventListener('pointermove', event => {
+  const card = event.target.closest('.dish.tone-dark');
+  if (!card) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--lx', `${((event.clientX - box.left) / box.width * 100).toFixed(1)}%`);
+  card.style.setProperty('--ly', `${((event.clientY - box.top) / box.height * 100).toFixed(1)}%`);
+});

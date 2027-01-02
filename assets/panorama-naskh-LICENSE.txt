@@ -1,0 +1,4 @@
+NT Panorama Naskh, by NTSAL (type designer: Amr Bakr).
+Source: https://ntsal.com/design/typefaces/ntpanoramanaskh
+The official page describes it as "a free font for personal & commercial use".
+The font file here is the unmodified WOFF2 from the official download.

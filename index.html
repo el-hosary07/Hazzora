@@ -3,15 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f9003e">
+  <meta name="theme-color" content="#090a0f">
   <meta name="description" content="منيو حزورة للسماش برجر والفراخ والوجبات والفرايز والمشروبات. اختار الحجم والصوص وجهّز طلبك على واتساب.">
   <title>حزورة | المنيو والطلب</title>
   <meta property="og:title" content="حزورة | المنيو والطلب">
   <meta property="og:description" content="سماش برجر وفراخ مقرمشة في عيش بريوش طري. جهّز طلبك على واتساب.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
   <link rel="icon" href="assets/mascot.webp" type="image/webp">
-  <link rel="preload" href="assets/rakkas-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/panorama-naskh.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.replace('no-js','js')</script>
+  <script>
+    document.documentElement.classList.replace('no-js','js');
+    // Returning English visitors: wait for the English text instead of flashing the Arabic page.
+    try {
+      if (JSON.parse(localStorage.getItem('smash-club-preview-v1')).language === 'en') {
+        const root = document.documentElement;
+        root.lang = 'en'; root.dir = 'ltr'; root.classList.add('switching');
+        setTimeout(() => root.classList.remove('switching'), 2000);
+      }
+    } catch { /* First visit. */ }
+  </script>
   <script src="site-config.js" defer></script>
   <script src="menu-catalog.js" defer></script>
   <script src="burger-build.js" defer></script>
@@ -21,6 +38,7 @@
   <script src="mascot-scene.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="scene.js" defer></script>
+  <script src="riddle.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -35,7 +53,6 @@
   <a class="skip" href="#menu" data-t="skip">روح للمنيو</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="حزورة، أول الصفحة">
-      <span class="mascot-mark" aria-hidden="true"><img src="assets/mascot.webp" alt="" width="43" height="43"></span>
       <img class="logo" src="assets/hazzora-ar.webp" alt="" width="440" height="243">
     </a>
     <nav class="main-nav" aria-label="روابط الصفحة">
@@ -49,6 +66,7 @@
         <button type="button" data-language="ar" lang="ar" aria-label="العربية" aria-pressed="true">عربي</button>
       </div>
       <button class="button tray-toggle" type="button" id="tray-toggle" aria-haspopup="dialog">
+        <svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4ZM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg>
         <span data-t="tray">طلبي</span><span class="tray-count" id="tray-count">0</span>
       </button>
     </div>
@@ -56,22 +74,23 @@
   <main>
     <section class="scene" id="scene" aria-labelledby="hero-title">
       <div class="scene-view" id="scene-view">
-        <div class="slab slab-hero tone-red">
+        <div class="slab slab-hero tone-dark">
           <h1 id="hero-title" class="display hero-title"><span data-t="heroFirst">سماش</span> <span data-t="heroSecond">على أصوله</span></h1>
           <div class="hero-intro">
             <p data-t="heroText">في حزورة بنقدّم سماش برجر وفراخ مقرمشة في عيش بريوش طري. اختار حجم الساندوتش والإضافات واطلب على واتساب.</p>
             <a href="#menu" class="button hero-cta"><span data-t="browse">شوف المنيو</span><svg class="gesture-arrow" aria-hidden="true"><use href="#gesture-turn"/></svg></a>
           </div>
         </div>
-        <div class="slab tone-cheddar" data-slab><p class="slab-words display"><span data-t="slabBunA">بريوش</span><span data-t="slabBunB">طري</span></p></div>
-        <div class="slab tone-wine" data-slab><p class="slab-words display"><span data-t="slabCheddarA">شيدر</span><span data-t="slabCheddarB">سايح</span></p></div>
+        <div class="slab tone-red" data-slab><p class="slab-words display"><span data-t="slabBunA">بريوش</span><span data-t="slabBunB">طري</span></p></div>
+        <div class="slab tone-dark" data-slab><p class="slab-words display"><span data-t="slabCheddarA">شيدر</span><span data-t="slabCheddarB">سايح</span></p></div>
         <div class="slab tone-red" data-slab><p class="slab-words display"><span data-t="slabBeefA">لحم</span><span data-t="slabBeefB">سماش</span></p></div>
-        <div class="slab tone-paper" data-slab><p class="slab-words display"><span data-t="slabLettuceA">خس</span><span data-t="slabLettuceB">مقرمش</span></p></div>
-        <div class="slab tone-wine" data-slab><p class="slab-words display"><span data-t="slabSauceA">مستردة</span><span data-t="slabSauceB">وكاتشب</span></p></div>
-        <div class="slab slab-final tone-cheddar" data-slab>
+        <div class="slab tone-dark" data-slab><p class="slab-words display"><span data-t="slabLettuceA">خس</span><span data-t="slabLettuceB">مقرمش</span></p></div>
+        <div class="slab tone-cheddar" data-slab><p class="slab-words display"><span data-t="slabSauceA">مستردة</span><span data-t="slabSauceB">وكاتشب</span></p></div>
+        <div class="slab slab-final tone-dark" data-slab>
           <p class="slab-words display"><span data-t="finalA">كلاسيك</span><span data-t="finalB">سماش</span></p>
           <div class="final-buy"><bdi class="final-price" id="final-price"></bdi><button class="button" type="button" id="hero-open" aria-haspopup="dialog" data-t="chooseSize">اختار الحجم</button></div>
         </div>
+        <ol class="scene-steps" id="scene-steps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
         <div class="stage" id="hero-art" data-bite="whole">
           <div class="stage-shadow" aria-hidden="true"></div>
           <div class="layers" id="layers" aria-hidden="true"><img class="layer" data-layer="bottom" src="assets/layer-bottom.webp" alt="" width="697" height="215"><img class="layer" data-layer="mustard" src="assets/layer-mustard.webp" alt="" width="593" height="147"><img class="layer" data-layer="lettuce" src="assets/layer-lettuce.webp" alt="" width="772" height="136"><img class="layer" data-layer="beef" src="assets/layer-beef.webp" alt="" width="697" height="187"><img class="layer" data-layer="cheddar" src="assets/layer-cheddar.webp" alt="" width="715" height="196"><img class="layer" data-layer="ketchup" src="assets/layer-ketchup.webp" alt="" width="584" height="151"><img class="layer" data-layer="top" src="assets/layer-top.webp" alt="" width="654" height="279"></div>
@@ -120,7 +139,7 @@
     </section>
     <section class="menu-section" id="menu" aria-labelledby="menu-title" tabindex="-1">
       <div class="shell menu-heading">
-        <h2 id="menu-title" class="display" data-t="menuTitle">المنيو</h2>
+        <h2 id="menu-title" class="display duo"><span data-en="The menu" data-t="menuTitle">المنيو</span></h2>
         <p class="sample-prices" data-t="samplePrices" hidden>أسعار تجريبية</p>
       </div>
       <nav class="menu-tabs" id="menu-tabs" aria-label="أقسام المنيو"></nav>
@@ -144,16 +163,32 @@
         </div>
       </div>
     </section>
+    <section class="riddle" id="riddle" aria-labelledby="riddle-title">
+      <div class="shell riddle-inner">
+        <div class="riddle-stage corners"><img id="riddle-photo" alt="" width="900" height="900" loading="lazy"></div>
+        <div class="riddle-copy">
+          <h2 class="display duo" id="riddle-title"><span data-en="Guess what?" data-t="riddleTitle">حزّر فزّر</span></h2>
+          <p class="riddle-ask" data-t="riddleAsk">شوف الضل واقرا المكونات، وقول أنا مين؟</p>
+          <ul class="riddle-clues" id="riddle-clues"></ul>
+          <div class="riddle-answers" id="riddle-answers"></div>
+          <p class="riddle-status" id="riddle-status" role="status"></p>
+          <div class="riddle-after" id="riddle-after" hidden>
+            <button class="button" type="button" id="riddle-order" aria-haspopup="dialog"></button>
+            <button class="button button--outline" type="button" id="riddle-next"></button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="order-guide" id="how-to-order" aria-labelledby="ordering-title">
       <div class="shell">
-        <h2 class="display" id="ordering-title" data-t="orderingTitle">إزاي تطلب؟</h2>
+        <h2 class="display duo" id="ordering-title"><span data-en="How to order" data-t="orderingTitle">إزاي تطلب؟</span></h2>
         <ol class="order-steps">
           <li class="tone-red">
             <img src="assets/classic-burger.webp" alt="" width="900" height="900" loading="lazy">
             <h3 class="display" data-t="orderingChoose">جهّز طلبك</h3>
             <p data-t="orderingChooseText">اختار الأصناف وحجم الساندوتش أو صوص الوجبة، وحدّد الكميات اللي تناسبك.</p>
           </li>
-          <li class="tone-wine">
+          <li class="tone-dark">
             <img src="assets/mascot-bite-poster.webp" alt="" width="400" height="514" loading="lazy">
             <h3 class="display" data-t="orderingSend">راجع وابعت</h3>
             <p data-t="orderingSendText">افتح «طلبي» وراجع اختياراتك. افتح مسودة الطلب على واتساب واضغط إرسال.</p>
@@ -171,7 +206,7 @@
     </section>
     <section class="ending tone-red" id="visit" aria-labelledby="visit-title">
       <div class="shell">
-        <h2 class="display" id="visit-title" data-t="visitTitle">جعان؟</h2>
+        <h2 class="display duo" id="visit-title"><span data-en="Hungry?" data-t="visitTitle">جعان؟</span></h2>
         <div class="ending-copy">
           <p data-t="visitText">كلّم حزورة على واتساب لو عندك سؤال عن طلبك أو عن العنوان ومواعيد الشغل.</p>
           <a class="button visit-contact" id="visit-contact" target="_blank" rel="noopener noreferrer" hidden><span data-t="contactWhatsApp">كلّمنا على واتساب</span><svg class="gesture-arrow" aria-hidden="true"><use href="#gesture-up"/></svg></a>
@@ -180,9 +215,10 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer tone-wine">
+  <footer class="site-footer tone-dark">
     <div class="shell footer-inner">
       <img class="footer-logo" src="assets/hazzora-ar.webp" alt="" width="440" height="243" loading="lazy">
+      <nav class="footer-links" id="footer-sections" aria-label="المنيو"></nav>
       <nav class="footer-links" id="footer-links" aria-label="التواصل والسوشيال ميديا" hidden></nav>
       <a class="back-top" href="#top"><span data-t="backTop">أول الصفحة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
     </div>
@@ -226,7 +262,7 @@
           </div>
         </div>
         <div class="product-visual">
-          <div class="build-stage">
+          <div class="build-stage" id="build-stage">
             <canvas id="build-canvas" width="600" height="750" role="img"></canvas>
             <p class="build-message" id="build-message" role="status" hidden></p>
           </div>

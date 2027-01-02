@@ -8,6 +8,7 @@ const Hero = (() => {
   const slabs = [...document.querySelectorAll('[data-slab]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const hand = $('.bite-hand');
+  const marks = [...document.querySelectorAll('#scene-steps li')];
   const heroWord = $('.hero-title span:last-child');
   const steps = slabs.length;            // the last slab is the finished burger
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -85,6 +86,7 @@ const Hero = (() => {
       const turn = mix(a.turn, b.turn) + fall * (layer.order % 2 ? 9 : -9);
       layer.el.style.transform = `translate(-50%,-50%) translateY(${y.toFixed(1)}px) rotate(${turn.toFixed(2)}deg) scale(${mix(a.zoom, b.zoom).toFixed(3)})`;
     }
+    marks.forEach((mark, index) => mark.style.setProperty('--on', clamp(1 - Math.abs(step - index) * 1.4).toFixed(2)));
     const grounded = step < 1 ? 1 - clamp(step * 3) : 0;
     shadow.style.opacity = grounded * (intro < 1 ? intro : 1);
     bite.style.opacity = hand.style.opacity = 1 - clamp(step * 5);

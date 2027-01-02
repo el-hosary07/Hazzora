@@ -83,11 +83,12 @@ const BurgerBuild = (() => {
   // Names the layer that is landing, sized to fit the poster.
   function caption(draw,text,color,locale) {
     const arabic=locale==='ar';
-    let size=arabic?104:58;
-    const font=()=>arabic?`${size}px Rakkas,Arial,sans-serif`:`${size}px "Rubik Mono One",monospace`;
+    let size=arabic?104:96;
+    const font=()=>arabic?`${size}px Panorama,Arial,sans-serif`:`${size}px Anton,Impact,sans-serif`;
+    if (!arabic) text=text.toUpperCase();
     draw.textAlign='center';
     draw.fillStyle=color;
-    if ('letterSpacing' in draw) draw.letterSpacing=arabic?'0px':'-2px';
+    if ('letterSpacing' in draw) draw.letterSpacing='0px';
     draw.font=font();
     const width=draw.measureText(text).width;
     if (width>500) { size=Math.floor(size*500/width); draw.font=font(); }
@@ -148,7 +149,7 @@ const BurgerBuild = (() => {
     const [layers,photo] = await Promise.all([
       Promise.all(pendingLayers),
       loadImage(finalPhoto.url),
-      document.fonts.load(locale==='ar'?'88px Rakkas':'64px "Rubik Mono One"',name),
+      document.fonts.load(locale==='ar'?'88px Panorama':'64px Anton',name),
     ]);
     const [sx,sy,sw,sh]=finalPhoto.box;
     const scale=Math.min(465/sw,432/sh);
@@ -171,7 +172,7 @@ const BurgerBuild = (() => {
       draw.save();
       draw.globalAlpha=smooth((time-145)/490)*.27;
       draw.filter='blur(11px)';
-      draw.fillStyle=wine;
+      draw.fillStyle='#000';
       draw.beginPath();
       draw.ellipse(300,615,177,17,0,0,Math.PI*2);
       draw.fill();

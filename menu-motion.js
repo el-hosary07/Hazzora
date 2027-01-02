@@ -104,8 +104,8 @@ const MenuMotion = (() => {
 
   function heading(ctx,name,locale,ink) {
     const arabic = locale === 'ar';
-    const font = size => arabic ? `${size}px Rakkas,Arial,sans-serif` : `${size}px "Rubik Mono One",monospace`;
-    const size = arabic ? 84 : 59;
+    const font = size => arabic ? `${size}px Panorama,Arial,sans-serif` : `${size}px Anton,Impact,sans-serif`;
+    const size = arabic ? 84 : 96;
     const title = arabic ? name : name.toUpperCase();
     ctx.direction = arabic ? 'rtl' : 'ltr';
     ctx.textAlign = 'center';
@@ -133,7 +133,7 @@ const MenuMotion = (() => {
       ctx.direction = 'ltr';
       ctx.fillStyle = paper;
       ctx.textAlign = 'center';
-      ctx.font = '44px "Rubik Mono One",monospace';
+      ctx.font = '44px Anton,Impact,sans-serif';
       ctx.fillText('V',0,-5);
       ctx.font = '700 28px Rubik,sans-serif';
       ctx.fillText('COLA',0,34);
@@ -149,8 +149,8 @@ const MenuMotion = (() => {
         const start = 95 + index*(pieces.length > 8 ? 175 : 310);
         return {...piece,box,image:await loadAtlas(atlas),start};
       })),
-      document.fonts.load(locale === 'ar' ? '84px Rakkas' : '59px "Rubik Mono One"',name),
-      document.fonts.load('44px "Rubik Mono One"','V'),
+      document.fonts.load(locale === 'ar' ? '84px Panorama' : '59px Anton',name),
+      document.fonts.load('44px Anton','V'),
       document.fonts.load('700 28px Rubik','COLA'),
     ]);
     canvas.width = 600;
